@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND359P2S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WordPressサイト移行サービス｜スタジオメイプル</title>
+<meta name="description" content="WordPressのホームページを、WordPressを使わない形に移すサービスです。見た目と内容は今のまま、WordPressの更新作業がいらなくなります。高知県いの町のスタジオメイプル。">
+<link rel="canonical" href="https://studiomaple.jp/wordpress/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23214f47'/%3E%3Ctext x='9' y='34' font-family='Georgia' font-size='35' fill='%23f8f6ed'%3Em%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#222;
+  --sub:#555;
+  --paper:#ffffff;
+  --bg:#f3f3f1;
+  --line:#d9d9d9;
+  --pine:#1f5c57;
+  --pine-soft:#e8f2f0;
+  --focus:#f2a900;
+  --err:#b00020;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  font-size:18px;line-height:1.8;
+}
+@media (min-width:720px){body{font-size:19px}}
+.page{max-width:600px;margin:0 auto;background:var(--paper);min-height:100vh}
+h1,h2,h3,.btn,.chip{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+img{max-width:100%}
+a{color:var(--pine)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.nb{display:inline-block}
+[hidden]{display:none!important}
+
+/* サイト名の帯 */
+.site-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.site-bar a{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.site-bar a:hover{text-decoration:underline}
+.site-bar span{color:var(--sub);text-align:right;font-size:14px}
+
+main{padding:28px 20px 8px}
+
+/* 冒頭 */
+.hero h1{font-size:clamp(25px,7vw,34px);line-height:1.45;margin:0 0 18px;font-weight:700}
+.points{list-style:none;margin:0 0 18px;padding:0}
+.points li{position:relative;padding:4px 0 4px 34px;font-weight:700;font-size:1.05em;line-height:1.6}
+.points li::before{content:"";position:absolute;left:4px;top:.62em;width:16px;height:9px;border-left:3.5px solid var(--pine);border-bottom:3.5px solid var(--pine);transform:rotate(-45deg)}
+.hero p{margin:0 0 20px}
+
+/* ボタン */
+.btn{
+  display:flex;align-items:center;justify-content:center;text-align:center;width:100%;
+  min-height:64px;padding:12px 16px;border:0;border-radius:10px;background:var(--pine);color:#fff;
+  font-size:19px;font-weight:700;line-height:1.45;text-decoration:none;cursor:pointer;
+}
+.btn:hover{opacity:.92}
+.btn:disabled{opacity:.6;cursor:default}
+.btn-note{text-align:center;font-size:16px;color:var(--sub);margin:8px 0 0}
+
+/* 見出し */
+section{margin-top:52px}
+h2{
+  display:inline-block;font-size:clamp(23px,6.2vw,27px);line-height:1.45;margin:0 0 18px;
+  padding-bottom:6px;border-bottom:3px solid var(--pine);
+}
+h3{font-size:21px;line-height:1.5;margin:28px 0 10px;color:var(--pine)}
+section p{margin:0 0 16px}
+ul,ol{margin:0 0 16px;padding-left:1.3em}
+li{margin:0 0 8px}
+
+/* こんな方へ */
+.cases{list-style:none;padding:0;display:grid;gap:14px;margin:0 0 20px}
+.cases li{margin:0;border:2px solid var(--ink);border-radius:12px;padding:14px 16px}
+.cases b{display:block;line-height:1.6}
+.cases span{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--pine);font-weight:700}
+
+/* 置き場所の2つ */
+.choices{list-style:none;padding:0;display:grid;gap:12px}
+.choices li{margin:0;background:var(--pine-soft);border-left:6px solid var(--pine);border-radius:8px;padding:14px 16px}
+.choices b{display:block;font-size:1.05em;color:var(--pine);margin-bottom:4px}
+
+/* 運営者 */
+.who img{display:block;width:120px;height:120px;border-radius:50%;margin:0 0 16px}
+
+/* 料金 */
+.price{width:100%;border-collapse:collapse;margin:4px 0 20px;font-size:17px;line-height:1.6}
+.price th,.price td{border-bottom:1px solid var(--line);padding:12px 6px;vertical-align:top;text-align:left}
+.price thead th{border-bottom:2px solid var(--ink);font-size:15px;color:var(--sub);font-weight:700;padding-top:4px}
+.price td:last-child,.price th:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:12px}
+.price thead th:last-child{font-weight:700}
+.box{background:var(--pine-soft);border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.box h3{margin:0 0 6px;font-size:19px}
+.box p{margin:0}
+
+/* 進め方 */
+.flow{list-style:none;padding:0;counter-reset:f;margin:0 0 20px}
+.flow li{counter-increment:f;position:relative;padding:0 0 18px 52px;margin:0}
+.flow li::before{
+  content:counter(f);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;
+  background:var(--pine);color:#fff;font-weight:700;display:grid;place-items:center;font-size:18px;line-height:1;
+  font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;
+}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--line)}
+.flow b{display:block;color:var(--pine)}
+
+/* よくある質問 */
+.faq{margin:0}
+.faq dt{font-weight:700;margin:0 0 6px;padding-left:1.6em;text-indent:-1.6em}
+.faq dt::before{content:"Q.";color:var(--pine);display:inline-block;width:1.6em;text-indent:0}
+.faq dd{margin:0 0 22px;padding:0 0 22px 1.6em;border-bottom:1px solid var(--line)}
+.faq dd:last-child{border-bottom:0}
+
+/* ご相談・フォーム */
+.contact{background:var(--pine-soft);margin:52px -20px 0;padding:32px 20px 36px}
+.contact h3.lead{font-size:clamp(21px,5.8vw,25px);color:var(--ink);margin:0 0 14px}
+.form{background:#fff;border-radius:12px;padding:20px 16px;margin-top:22px}
+.field{margin:0 0 22px}
+.field>label,.field>.q{display:block;font-weight:700;margin-bottom:8px}
+.opt{font-weight:400;font-size:16px;color:var(--sub)}
+input[type=text],input[type=email],input[type=url]{
+  width:100%;font:inherit;font-size:18px;padding:14px 12px;border:2px solid #888;border-radius:8px;background:#fff;color:var(--ink);
+}
+input::placeholder{color:#999}
+.chips{display:grid;gap:10px}
+.chip{
+  display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+  min-height:60px;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;
+  background:#fff;font-size:17.5px;font-weight:700;line-height:1.4;cursor:pointer;
+}
+.chip .box2{width:26px;height:26px;border:2px solid var(--ink);border-radius:4px;flex:none;display:grid;place-items:center;background:#fff}
+.chip[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.chip[aria-pressed="true"] .box2{border-color:#fff}
+.chip[aria-pressed="true"] .box2::after{content:"";width:12px;height:7px;border-left:3px solid var(--pine);border-bottom:3px solid var(--pine);transform:rotate(-45deg) translate(1px,-1px)}
+.err{color:var(--err);font-size:16px;margin:6px 0 0;min-height:1em}
+.send-err{color:var(--err);font-weight:700;margin:14px 0 0}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;background:#fff;border-radius:12px;padding:28px 16px;margin-top:22px}
+.done img{width:110px;height:110px;border-radius:50%}
+.done h3{color:var(--ink);margin:12px 0 8px}
+.done p{margin:0}
+
+footer{padding:24px 20px 36px;border-top:1px solid var(--line);font-size:16px;line-height:1.8;color:var(--sub)}
+footer h2{font-size:18px;border:0;padding:0;margin:0 0 6px;color:var(--ink)}
+footer p{margin:0}
+footer a{color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="site-bar">
+  <a href="https://studiomaple.jp/">スタジオメイプル</a>
+  <span>WordPressサイト移行サービス</span>
+</header>
+
+<main>
+
+  <div class="hero">
+    <h1><span class="nb">WordPressの</span><span class="nb">ホームページを、</span><br><span class="nb">WordPressを</span><span class="nb">使わない形に</span><span class="nb">移す</span><span class="nb">サービスです</span></h1>
+    <ul class="points">
+      <li>見た目と内容は、今のままです</li>
+      <li>WordPressの更新作業が、いらなくなります</li>
+      <li>保守料やサーバーの管理の手間を、減らせることがあります</li>
+    </ul>
+    <p>高知県いの町のスタジオメイプルです。サイトを止めない段取りで移し、ページのアドレスも変えません。</p>
+    <a class="btn" href="#form">移行できるか・費用の目安を、無料でお調べします</a>
+  </div>
+
+  <section aria-labelledby="h-for">
+    <h2 id="h-for">こんな方へ</h2>
+    <ul class="cases">
+      <li><b>制作会社に保守料を払い続けているが、サイトの中身はほとんど変えていない</b><span>移すと、毎月の保守料を見直すきっかけになります</span></li>
+      <li><b>自分で更新しているが、WordPressの「更新してください」という通知や作業が負担になっている</b><span>移すと、WordPressの更新作業そのものがなくなります</span></li>
+      <li><b>何年も前に作ったきりで、作った制作会社とも連絡が取りにくく、安全面が気になっている</b><span>移すと、古いWordPressを公開したままの状態をなくせます</span></li>
+    </ul>
+    <p>WordPressは、本体や追加機能を更新し続けることが前提の仕組みです。お知らせをほとんど書かないサイトなら、その前提ごとやめてしまう、という選び方があります。</p>
+  </section>
+
+  <section aria-labelledby="h-what">
+    <h2 id="h-what">何をするか</h2>
+    <p>WordPressのページを、そのまま見られる形に書き出して、公開し直します。置き場所は、サイトに合わせて2つから選びます。</p>
+    <ul class="choices">
+      <li><b>今のサーバーのまま</b>置き場所は変えず、WordPressだけをやめます。会社のメールが同じサーバーにある場合は、こちらをおすすめします。</li>
+      <li><b>サーバーごと引っ越す</b>Cloudflare（世界中で使われている、サイトを届けるサービス）に移します。メールの扱いによっては、今のサーバーを解約できます。</li>
+    </ul>
+
+    <h3>変わること</h3>
+    <ul>
+      <li>ログイン画面やデータベースがなくなり、WordPressを狙った書き換えの心配がなくなります</li>
+      <li>WordPressの更新作業がいらなくなります</li>
+      <li>問い合わせフォームは、Googleフォームに置き換わります（今と同じ形で使いたい場合は作り直します）</li>
+    </ul>
+
+    <h3>変わらないこと</h3>
+    <ul>
+      <li>サイトの見た目、文章、写真</li>
+      <li>ページのアドレスとドメイン</li>
+    </ul>
+
+    <h3>できなくなること</h3>
+    <p>管理画面から、自分でお知らせなどを書くことはできなくなります。直したいときの方法は<a href="#h-after">「移したあとのこと」</a>にまとめています。</p>
+  </section>
+
+  <section aria-labelledby="h-who" class="who">
+    <h2 id="h-who">運営者と実例</h2>
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wgARCADwAPADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAAECAwQGBQf/xAAZAQEBAQEBAQAAAAAAAAAAAAAAAQIDBAX/2gAMAwEAAhADEAAAAe0AgaATQgBJoAABA06AIE0MAaaGBQCGATGpQAE0ghAmgABNA06GiBNDE6aagAoABpkyJDEwQhxEriRGRiljopNq53m6+h3fN/WOxMmsYADQMAAAGCRKxMERHFIcTnj0+D5/KelX51ZroqVl2nKpfd+g/JbT7s+Z6ewTQADEDECScoAKIgiBj+RdVxgq9FdtdV9bNUnfLnLK7Jldht+u/Geol+qpOwaBkQkIIMUMiBFxVU3cyfP87ptn0dXVcO/mP1zl2843TPDz9BVZzPn9tRc/Or9GL0eX7L7PKdTctCGJgJDAESCEZRVcL3XExw1hfddX6+ezx+zQ/Om1sllsW2qrNJupp0HNcv3vB+ny/Ruz+b/SenFRlAYhGIJMQ0MjCcCPPdDVL8e9KzXjr73n+xq4+jmNPsyquU7M6y+F0EdZ5T0/XyRTwHf8j149t1tNvTgRaoAQAJEkDAjCyBXGcDiKPdwef2ep591+N8r1MYdM7YY7uXWzzNGHWJaa5WKUOq3x3xa7edJghggC0aoAFGcIrhOJ4NXteX5/XDVVdjrZksyLFu+ay68l1zoxaaSvp/H97t5RNdeADEMEpItAsQ0KE4EIShKvL9LzsdKhV+b2WZJ57qe7xp3Nt3m6prZGM5PU9Xz9/q8IBrDE6BgJomJoCBQlAjXOkMWrPneWqyHk9tUH5mmyiqGu2qfmbZz32Qvzz9rRB+vxSEEmimJgIG6xLFAJVuoKXSpWuNOmjfR4vdOUZLRTop0cQyjsp+T9eH3S74n9j7+fXKmRcQZMiEiIUupWXFQs6iglm8/jjoOOqfSfVH5ftfO9/lTskZI66bM2infLDie08Wzgu44+72+L7FZxPW4a7M9tTIhMgzA+BWnfrgInb8lz9G5KNc+ma7c92b63ffK+08np98hPz99GWdBTrz2Rn5P2+J686ran7vJH1fLin1r1fjnfctdQY3m6zLKP/8QALRAAAQMDAgUDBAIDAAAAAAAAAQACAwQREgUhEBMiMDEUIEAGFSMyQUMkNHD/2gAIAQEAAQUC/wCD5AASscfkE2WYUlTHCpNVjEU2sSTOh1htOItc5pgqBOPi1NVHTCr1q7vXSZyVEkidIUTcNBXW10OqVMK0/U46lvw9S1P0rZqmSodssih5JQWW/lNso3uifpOpOqovg1M3Jjq6p9VLYNFisVZeVbhdXBW4UMr4n6bVurKb4Gu1nWArcCCsSsTfluKcwhb8A/ho2p+ieDkO9LII2zuEs7y0JodI6n08BeiYV6GNClhC9MxTUrCvRNR01im09zF4TH2WkPy0/va9IW0h4afT7sarb2CwXLTo0WoM2exV0PLlC+nX3o+99RSdSjbd1HHZiCyssmlfjV2Ilq2TgtSiuwL6akBg731ExuCg3fE3BhfZF5KGaB4OJCLnpshV7quaOQ4L6d/3O2eOtszo3iw0yLJ5UomJ9FK5NbNGm9QwTrBTc2VfmjUcl1UjKBoutBpg2DvPaHtr6YQu0sdLW73DVmgLoCxJ2O5xsi1rkadoNV0UtBEJpIYmwx9q3t1OK8GnXDcsW3c+apmqIqlr5I091kZEHWFXqHJbTVEtUoJ+YtTP+FoFKGfBqm5qkZjAd0IQ5elbf07Qd3FFOpS8RUzoI+Xgq4Z0lJHhH8Csh/I0DFrLpoxV1Lvx8hm4cnBEfjhFou3b2zC7ENuMjrKNhKwTukjpV0VTMyf8KYWeFdE2X9jql0dS6cBsNQJ2NdcX4Ufn4U/7rwinFHyXXXhNPGjH4+6fbN5RVrrFEsQ2IAcmhBDxAMYvhSbt8oqXOxbKuUUYyVg4GPnApgzPwCiUSrrwr8LItWKsjsr2VPUUzGRyslb2bq/sJRKKJWqalkrJwxTVdElbq6Kx6SqKrko54pWzRq/vurq6uiUSiU6RV9aGxf2hObcX5azus7Jz7rKyY3JP8V1ACbFrtBqiHhyv27pz1VVsdOKjUZahAp+40+oE8Kd+3JjejRtKNKGrBoI8O8VBtHN1Oge6JUWttcmvDhf3ZLJZrmKaobG2q1glSSOe9X6/406cxvimDw9MKD1I9DdykKrp15XhhVFXy0ho6yOsjBV1dXV193kX3eVfdpl91mVRVSVEnF37hZYGlluMsmsRCIsW+SVWzctsjsnDy87fy02ME76aWi1iKdc+Nc6NcxizC//EACERAAEDAwUBAQAAAAAAAAAAAAEAAhEDEDASICExQTJg/9oACAEDAQE/AfwcXOKmz0rSFpC0hGkF1xhAQ21RzhYOV2tNiJQEKqcMczZrSoTp8TZ9VQYWOlto2Vj5hpfSFwiqn1hYYNgJWgJ4hEo5JtVOKeVOxzQe04QdshSFN6TpGx7oF5v/AP/EACERAAEDAwUBAQAAAAAAAAAAAAEAAhEDEDASICExQVFg/9oACAECAQE/AfyD3+LUpWpCoUOcJ6R20jxheeEFqtKKp4fIQRIs2E6PEzC8QdgRVMe4anV4uzrC8SLBQihnpCcIBK08RebNcQm8hHjZoK0FCn9vWZBnZTZJXQsWRf8A/8QAMxAAAQMCAwYFAwMFAQAAAAAAAQACESExAxASIDJAQVFhEyIwQnFSkaEEYoEUI3CCscH/2gAIAQEABj8C/wADyVfiaq4+6l5AHdAtk/8ApUTDRdbhcfm6syvtbJP4UgfenDS/7SoaxrmzzWrBc9naZUYjya2WkGKyIUCqsjBKjXqH7lGprXdLcIW4bS55/ClzpKnYqrzl3Qcw2UOLXkXi/BE9kS55M5W265NewkOFimvc2vODwP8ATMIi74RKr9sqLnlZW2dOIP7brnopFvXJdYJ7m2JnKGhS6q3VZbio1ClZREUVKIxlRYPx6+gT5jVQFRTCmFUlXct5by3lvLkcj3yLfpd6+Fhz3zkZ8sr7IOWLh+5rp9dmJ7iY/hR1ug0CpQGVDlUKFTYcvhGseT7+uT0Klajl5QYU6vyozsoFF2QlOy8Qip9ctNinBtWo+jBVFiHoExn1OhBjRAHAEj2nMBz9Le109ox8RkWH/EzxfcB/GcoFuHq+TCxPIxrmVobqxBFwVid6LW5tYkduBxMPqm/dRlNZC1uqpOWk2K8NxOlHDYQ1pvFyhVPU/VwIxAT3Qi2zA2iE0HpwNLjbtsgchXg6bEmyGH4XkPvBVEXOYWdjsOPCzsQr7BPU8GNk1UucF5dho4byUXncSFvFVfC8pdK80HIN4Xts1Vs9Z/UYNf3hSx7Xjq0zwfg4LqTBI55dtmMu+QxMM/I6puI2zhPAuY141mlOSw+moZ9ti6k5F+HQ3hVTsAmhqPn15e74ARG4zoMgm9RfO0fC33rfdsTkHtMEG68P9T5XfVyKkEEdR6epzg0KMAf7FS5xJ65HKJ9HR02JYZHNhsVrwz8jp6HJclL3TtBwTdmcu+cZ6sNxaUG4sYb/AMFb4W+FvBXX/8QAKBABAAIBAwQCAgMBAQEAAAAAAQARIRAxQSBRYXEwgZGhwdHwsUDx/9oACAEBAAE/IejnoZzONHq46OPk56yPXzHTj5udOeh1OjnXjXn5ees/816XLly9LxczABvKyH13lmPPz3L6bl6CbwO8H2vj2jSrMbsMGOTIH9yrqXIzX+4m8S4f8VMw2Ur82pBtLxk/Ev8APb4qly5ely5cdVa2+Af2yz5TXE+xmKwcIQfzHkDlliyZahifhcdLhykZ7YzAUCm6Yn65Vy6weJ/KHr570WXKJE3cEbxRdBQS6KeduIts57m8sZyizbMRdwtuYNo3sgZSJ3DELC7IAE+7R+neFJZz8VyyXF6DfwiTEeBrY2PRMEWviO0flFm9EaeZujSoOKlxlHg+obht3ipXsGEUNqtz57fDUrV13m1UFm6+yzhZdy/Qlbpb5m6h5AM7ZlA/1ihmXxGkLOJU5CCOEmDilf8AX6hCwose+ty5cuXK0uXGOiVUF52+5aLd8kiFYwGPPeGN5ADI5uJ6/UqUbqu04krviA7pEcdBxMeXuqojLwl8o4uC3EycRclX8Mu17U0ZfRfRmOolRWenaM8EW2hLLYE/wSjCX/plOHLf/UHmTMm3xK6v4Jw19SzBUW3ivO4erzo6WfA67oYFh+pV4d+xmURv44Ie8dvMCjuxlYqPN+Gi8oeFfxFFUxtopypMMM4Nj6Jo9Fy5UrS4x0wtyHhGzsRl4gy8ly5JQdvuPbv3Ut5/mJdfcQzsmxPuLzgPU2yQEuR4iHN8JguRpWhl9P3pUrQxmFMhU2dxc7ibsdEpfoCDbr1Ce5IC9KZe5sbMFgsU2Re6duMAHiZuGUobo/FcuMdBBsKYzSt0szxtBbSvmsyrgIEjoDYSvGiH4GGV1BZcrKguB/zK3g+GiUaGMYzlkuPEKGua9StizNTvs9vEtcJwqP8AK+8ogLReynhhrzMFXD8iPlAoNCDBMlFQPmHvSVwGVeh+03WZB+NiYjGMYHtpf+UtM5wm9AnmNU9o3tMVtM5bzCyzEgcsg1faLUrXT3m4CwP2QuRs7yndqf3Cwt1/Wj1VrUqMYxj0xVIOTmE+o9aDZWrcR4joHEUIJiOxySgYzAJtLGXKLxtE3oDqx01oYxiRUe4J50l5IzYc8QGLrdMXGHecUbTPDiDXcjR6q6mMdGFiUJcyzpESyniRJYVmw9kc2uzY5lD3a7soO5MibrD9IPiuXLlxjGMZseoNFy4WzbbGcQNOaiDHiHDZLNoZPJCUfPAxixYbaVROEULnfX5nAb4hMSViXFr/AOxDjMypg3T1tfXXVcYxYsWfYMzum4l1ULvVy3XehiWZJ9gHiZx0VVy9QoqUvywQMS5fRcuXpcvS4sWKtYYVzhzg3ieNQ80Awz2sCYKSmyFVzKIxvY8TxjECXBl9Fy+gvRdRUpiMUPub2PEBtLf+VDipQPMRyT6ELlpshV3uJgo7kSeI+A9mO/jCDCLl/A76pRKsE70Y2Rywq95H7is0JTpvy7Sgw3MQLLGI84jsOg2IqjLdZcGYIoktQnWu3KWQgYOty5cvT7jSATf6fKZVy7duX2x8n3MkdoqO0faVeYaTDMU+7qPf0TtR9Srot7uYKl5Q3cezLADkHEq1y0E/J2hha2SxhA9X2mHMr3iYR5ZaVeOX6JzbNXMxVTCBmvmpS9M3CbZcObiB6gPM7WYIODRtUOI3KxfzTl3wx5/iw7PmYaE3931YeueuLcx5oswrscH1KoKnOiq0UzxSP5j0ncuYLzGMPuwty5fQxenKOy8zPQTvPE3uVankhPDN/wCqmWv3yz+2Df3Tw5//2gAMAwEAAgADAAAAEH7w6pv7iPtihgNNNvtjl94oLpiNvPPLqh3FspiKfBNJPKHmgnkE4napkFPHLGsmn+wAboQU3IHMJ7yMVNhvfZq5+uvhuqAwM+LMyFPVDSZmiRl2ThxulFlAlthtpK2/Y82OVUsjlDAqvg8wiWltittg9/TjR0G1noMjMFObf1Qb19nKfVtOOL211iq4lzh8nBjjp5lI9WvIXEH+4PirBNEdoaWeq+A5gPv/xAAeEQEBAQABBQEBAAAAAAAAAAABABEhECAwMUFRYf/aAAgBAwEBPxDq9Hzvlztzvyzsy3oNm+LJLITYxDe3bY6MCR/K/hLfJJ6kVqTuI92jHDISzrlsn3NxcdS2y5zOMKEq5lnIdHvdH9lmGQHljhzDE4OUAK2+DK35EcrZNIIfCfpK0LbGSlq8OSx6ncFauLA1lqviOC+W/wBn9nAD74VD3HAxr1JYwfsDk4CMfXdS/lvThH5HReiLr0A++v8A/8QAHhEBAQEAAgMBAQEAAAAAAAAAAQARECEwMUEgUUD/2gAIAQIBAT8Q8DweV4P9OWcZb5VLePXhCbcWv7bfto+wGWNtttt5eFkWu2MXuy0x4dOt0ZjjAOgkMcHwZLkLXuQdEusvrjJcDw6EW2XSw3V4Q4hvBOBh8OicfxaukNcIMM8ObMbCywpX5Zhv522W9DdGJMcYeCyOluwrGH8qXuGZkXUPt95Sj4SD0zdj1a23/8QAJxABAAICAgEEAgIDAQAAAAAAAQARITFBUWEQcYGRocGx8CDR4TD/2gAIAQEAAT8Q/wAGO/Tn1GDmaw/U5h+4zghtOY7Y8Rg3/wCbHMdzmO5zHXo1hOYejqGvUdkY5I/4X/lzDcY5j6LxCaTqO5tDcZonKLHZ6H/yXLzDcXNxcx5TTLA3B/EUqdRdxUzmL6JmfqOanEZqc3/jcs7j7zPcXuLHcYuODGjL9zKDfcDdmAzMDmWXqZ11NcqbfB5lhR8MZZisS5RPzKnzPMJUqUelstnsleoscxYtajDtFeeWXywbGPaPAjSqZeveWIeZoHgZ04qMRReqoKT4pVo8zeMDtGVHV8e7zgMiu2iqhLvNKrNX7YlCggWhTXJvzUbOarkOadv3AuGqYQ2jDq4ZjOYXD0zK9FZX03GGHyzFFitwqKAhV3mgfqXNxNjX3oHc+CJeq2lOUHm8S9dY3Uchx6gadmsXKKQ2nefzmP1YcqLGMHSlGOrEde0ZGkTY6vtb/MHr8MWld7ZvUu7R8wMaifUZ4J1VTMqV5lS/EuXLO4sfKL5lBHtqCrlRnhl0W2+3vLo3VLQM5bdeZQQUpYanR35imBeDQOjqNCAvF1pi0snID+4gAy5ujuUZUZI4+JgWACrHH11OrkUx9x/UA6AAukgJKaZ7cw8kQEwLItS5uanzPknzM9y/Mp36VPM5Itaixt5IOyIlLgvQ/wCjzK41hKNdaPmbP23IHq4gs05yYVy8Ys/MXhQ5GK2La4zCz2WWwaYZxqZwc6sMymUhtIDWD0O/mYAz5F+5p/EUCsAIOmFYvWbsxFg5uXL9pb4l+3rTuV7lB6Nt7lxblUrOfNQrENYr4dAvXae0NMgMXx/fPMaJRTgH4mFGnaUPvn4hMCCWitBLeVFimH56gQHNkxvzMFVgtJZB1YHlAOTCZTn5mxn7kTSHCXQyi4GF/wBwHBIm6fZ7HG4GowkQOREwnmVT5l16LS3otKdwqYcMv1HbmLP6ju7bgdEEpABao0FWyjWpeQqXet3XmCasqb3TK7/5HeF+Nvn2hZ4LAx7SwajnWPMCUN7VoPggqmYJtfgODwTP7gwUTZ52MqyZ8Z/EQzbhisFxfdVKtqtSlWcOPCdy3YFHTLoLachHX1EhlEV5DSRHBpgjTescZs/5FuKbSyWSz0WdRTpjfFyu03jupVblvRCG73Z8pk6GXbk3c0vavcRgU43Qe/cARNUre4hhxkXT2O4sIleLmku7tC78qFQ297YiUQsptbcRczHf7X9zDGixiq8glW0xKwZ1KK56Gt+GM0Q8UwB+z9wYpfoWRrzK958y/MuW9w9R3HXmAlTPhC6F1e/7Ub8ym0LL0HMoOqYo+5bzX1AWzhJQu/aX2+yACD5XmE8EeE0bRvNnEqmH5hG1VxbMVGpxqiVLBL+5ZdmU55jw0I3x8ygTzyOzzHFSmyXiHwI/cDGYPMdy5fot6CkuupTsm86RYbotcArZzahCSHmHXRf9d1AqaEaA4s/oXzFAFh9ssBTnoe8WWLSgEZW/YB/Ex9F/tUA8AnNS7rocrMssRzyhUtN9JA66zTxCYul31KChZl2PEva1jRoCWX2YajgixMJZLJZMSoq+ZfxPbB8SwxYhilfVWluiWyyxCeNQ0ay6NvBfiVwXnVRaqsXs89wq+VmwR6zAYLvLd+PeYYLdm2F5qjWoMtmKxhuL7NyNXnqJb39o9rim0w5aB+IQAbf8R8iBZnwxjeJUuqw0/B9RcYYv3NenxMdS/Eolk90tM24dxwQN7xJsdxQ0ImU0fm4aclqHWO4fYOMXB0VhyS3knjiOqF+8ZCeagmHO/MoTzWsR4CjqbKWk4nkosXcxfT8ZUtR3SuFFeKDcBFQUd8sY7jMzMuWSvM8kO6UrcENbg98wZ+Zx/hHZz9QBUG7oHBOon5lUValj+BcUZiBA50TQFcFe5hecAUKyPvz9w5dF9MouS+SWvwVzgCbSeAKBawq50bhTK5HLCq0/3FQd7iX72k6ZRBr5VIv+IlQdkaqU+7k9iMZmd5/wvyT69Dynun9VDzDjjMP8xoaGqnpz+4VdtnlVl0BztCCBv1C6hRmHd9rs+I3yMQiRktd5m+o3uAmvAwyyYDdiPcXO12OnPDEhHdCvaldR1hECLZEOLR9YuMsTQ8DAeilSpiUSjz6MSjqV8T3EwIMsMN+zKsxCbSoH1BhjXMKv2QFdMMNosXx49oALUvUyZXQjAGLzGCE3GYJ+gCvd6mU0b71M867lbZaeWSDJV0dO/wBxjCVcolRj0v3l+8oykOprczlG8wZ7Kjs5P71EFQZc4KiwVouIcnlYlLz4mmVeB2ws88w93FzxCqU4AStkOT7jBV3Q+SZ6KZwRU22OcGvzUPRcJ7zHUolJnqU+lSjzD6HGLOIfKwQatvMKPuELY3wkrSh47jQha8uLl0TJCrqj+GJ65jkwjkBwgo7xKR4NwFA156gcg6qX09fat/RLiwhiF+JRKJXn/HUixH9x1FUbcK+1/lhIr+InIW8HcVkWx8EEQbz8RWRffiEkSsvMLkVWwh0aXGpeMjBgoy2zvpc+wH+5x6HMKl236XPqV4JZ0zESUxR7jzMVSi5hPFIws1vUqJq9xxpvXMAl0CaVS5Qa1snvcVW+lMr8EsuFmtD4lZatepcciJ74jZPaYcy3fLcuXD8w36USkqX4me5fmWdz3R+Y6mNlz1Kv+zOoyU8xo88Ygt3pL6hQ57f4CW6c4pHyVK4KnCCQanQxVvqYAjTZ/SPDYyCEffmKofMfA8S9HL9QgCgwHiUhaDL5lz2+tctLS/BPZ60NlgmOYq1ENSwOVuuP+S8AbzcOq0m+42vIBSQP0pHQq3lCobSHYVLhu/zLButwJphgcuW+4GvSske4+tIHuDL9Hwlkt4lpeX5lJuGS7nc7HcIZfzCxkWps3dOXn2hB+ELIf3/iDgp67ItK2MLUZUp8kWoIhsMy8RUx1KJt++ozRlgPAkCayVAsqy+aHI/iWgSu7QTT5NfHo5ISRbLZb3Le/XvxU9ibIm2HZXiBfJ1LorEWr2VpoTu2Oq4uHVVx9TPGbcTamEyeIpJbALfdNvUHI4bJRCU7hZvFrcwyhy3uNMMKmV7fHiKgGswGRXkfJ0/iNxWyMaUtrFVD3M+5DFM5D0fJLlz5T5S/Ut1BlkFyuHts0gd5T+D9uJyxpjf2/VEvUBqpxYgRKbJg9J/2KkAQfylMHJUDrJnBct0+5p+p+2K/UKRTbIF/EoGcwlpr7XtfEru4I2BYJnmN4dsWZ6HKLySlAMHl4G3kx7TNcMAHhMQ3JL9yzsl+ZfmW9zPme19yvBOGk2zwej28viXy2UAKfoPmI9xDaoWTVrZKGvFB8TNXC/aKmJo8wGhTJDsG7NzlSYY4heQMRUydkYlcjeYrHVkqW8DMtTOuWFqMvMFFrCTOdRKIWgDL62jqPdfgfmAnYS/aPZ06ZhB3KynqvCS8D9Z/pCZR0ZyQh4cCzrhFcwc8ww72xS3PEquCVM9Bdoty2sEr7fEZqKKX2XG+IgyHECpMzbBvcuRltb/FQ2Ix1MFavzLCKaM5jgrbMtY3UalNofv/AFOB3FboaTxLYMq3Z0jhPDiMkmsmXwu7048xNK0aYNBI0iwLp/mf/9k=" alt="岩見 梓司の写真">
+    <p>スタジオメイプルの岩見 梓司（いわみ しんじ）です。高知県いの町を拠点に、取材と文章の仕事を6年続けてきました。あわせて、自分でもいくつかのサイトを運営してきました。</p>
+    <p>自分のサイトもWordPressで作っていましたが、更新の手間と、古いまま公開している落ち着かなさから、自分で移すことにしました。運営していたブログ4つ（合わせて500ページ超）を、この方法で移しています。ページのアドレスは、1つも変えていません。</p>
+  </section>
+
+  <section aria-labelledby="h-price">
+    <h2 id="h-price">料金</h2>
+    <p>基本の料金に、必要な作業だけを足していく形です。金額は、ページの数よりも、予約やネットショップなどの特別な機能、問い合わせフォーム、会社のメールの扱いで変わります。</p>
+    <table class="price">
+      <thead><tr><th scope="col">内容</th><th scope="col">料金（税別）</th></tr></thead>
+      <tbody>
+        <tr><td>今のサーバーのまま移す（WordPressだけをやめる）</td><td>30,000円〜</td></tr>
+        <tr><td>サーバーごと引っ越す（Cloudflareに移す）</td><td>50,000円〜</td></tr>
+        <tr><td>問い合わせフォームの作り直し（今と同じように使えるもの）</td><td>＋10,000円〜</td></tr>
+        <tr><td>会社のメールの移し替え</td><td><span class="nb">個別に</span><span class="nb">お見積もり</span></td></tr>
+        <tr><td>自分で更新できる仕組みと使い方の説明</td><td><span class="nb">ご相談のうえ</span><br><span class="nb">お見積もり</span></td></tr>
+      </tbody>
+    </table>
+    <div class="box">
+      <h3>どちらにも含まれるもの</h3>
+      <p>移す前の確認とバックアップ、テスト公開、止めない段取りでの切り替え、ページのアドレスの引き継ぎ、問い合わせのGoogleフォームへの置き換え。</p>
+    </div>
+    <div class="box">
+      <h3>料金の条件</h3>
+      <p>予約、ネットショップ、会員だけが見られるページなど、特別な機能がないサイト。地図の埋め込みやお知らせの一覧は、特別な機能には入りません。特別な機能があるサイトは、個別にお見積もりします。</p>
+    </div>
+    <p>どの作業が必要かは打ち合わせのあとでご説明し、金額を確定してから進めます。</p>
+  </section>
+
+  <section aria-labelledby="h-flow">
+    <h2 id="h-flow">進め方と期間</h2>
+    <p>お申し込みから終わりまで、およそ3〜4週間です。そのうち2週間は、切り替えたあとの確認期間です。</p>
+    <ol class="flow">
+      <li><b>無料の確認</b>ページ最後のフォームから、ホームページのURLを送っていただくだけです。外から見て分かる範囲で、移せるかどうかと費用の目安をメールでお知らせします</li>
+      <li><b>打ち合わせ</b>契約しているサーバーとドメイン、メールの使い方を伺います（オンライン、または高知県内ならお伺いします）</li>
+      <li><b>確認とお見積もり</b>移すために必要な範囲で中を確認し、作業と金額を確定します</li>
+      <li><b>作り替えとテスト公開</b>別のアドレスで公開し、一緒に確認します</li>
+      <li><b>切り替え</b>段階を分けて、サイトを止めない段取りで切り替えます。古いWordPressを止めるまでは、いつでも元に戻せます</li>
+      <li><b>古いWordPressの停止</b>2週間ほど確認してから止めます。サーバーを解約する場合は、その手順もご案内します</li>
+    </ol>
+    <p>サーバーやドメインの解約は、契約しているご本人しかできないことが多いため、手順をご案内して一緒に進めます。</p>
+  </section>
+
+  <section aria-labelledby="h-after">
+    <h2 id="h-after">移したあとのこと</h2>
+    <ul>
+      <li>移したことが原因の表示崩れやリンク切れは、切り替えから1か月間、無料で直します</li>
+      <li>営業時間や電話番号などを直したいときは、その都度お見積もりします。文字の差し替え程度なら、数千円からです</li>
+      <li>自分で更新したい場合は、更新できる仕組みを追加で用意できます</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <h2 id="h-faq">よくある質問</h2>
+    <dl class="faq">
+      <dt>移したあと、自分で更新できなくなりますか。</dt>
+      <dd>管理画面からの更新はできなくなります。直したいときの方法は<a href="#h-after">「移したあとのこと」</a>にまとめています。</dd>
+      <dt>会社のメールは止まりませんか。</dt>
+      <dd>「今のサーバーのまま移す」場合は、メールには手を入れません。その場合、サーバー代は今のまま残ります。メールも移して今のサーバーを解約したい場合は、止まらないように段取りを組んでから切り替えます。</dd>
+      <dt>検索の順位は下がりませんか。</dt>
+      <dd>ページのアドレスを変えないので、これまでの評価は引き継がれやすくなります。ただし、順位そのものはお約束できません。</dd>
+      <dt>作ってもらった制作会社との契約が残っています。</dt>
+      <dd>無料の確認の段階では、契約の確認はいりません。お申し込みの前に、保守の契約の内容をご確認ください。制作会社と一緒に進めることもできます。</dd>
+      <dt>高知県外でも頼めますか。</dt>
+      <dd>作業はすべてオンラインで進められるので、県外でもお受けします。</dd>
+    </dl>
+  </section>
+
+  <section class="contact" id="form" aria-labelledby="h-contact">
+    <h2 id="h-contact">ご相談</h2>
+    <h3 class="lead">移行できるか、費用はいくらか、無料でお調べします</h3>
+    <p>ご依頼を前提としたものではありません。ホームページのURLとメールアドレスだけで大丈夫です。契約の確認やパスワードの用意はいりません。</p>
+    <p>お申し込みから2営業日以内に、受け付けのご連絡をします。外から見て分かる範囲で調べ、結果はそのあとメールでお送りします。お送りしたあと、1度だけご様子を伺うことがあります。こちらからお電話することはありません。</p>
+
+    <form class="form" id="f" novalidate>
+      <div class="field">
+        <label for="url">ホームページのURL</label>
+        <input type="url" id="url" inputmode="url" autocomplete="url" placeholder="https://" spellcheck="false" autocapitalize="off">
+        <p class="err" id="errUrl"></p>
+      </div>
+      <div class="field">
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="off">
+        <p class="err" id="errEmail"></p>
+      </div>
+      <div class="field">
+        <span class="q" id="wants-label">知りたいこと <span class="opt">（任意・選ぶだけ）</span></span>
+        <div class="chips" role="group" aria-labelledby="wants-label">
+          <button type="button" class="chip" aria-pressed="false" data-v="移せるかどうか"><span class="box2" aria-hidden="true"></span>移せるかどうか</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="おおよその費用"><span class="box2" aria-hidden="true"></span>おおよその費用</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="移したあとの更新のしかた"><span class="box2" aria-hidden="true"></span>移したあとの更新のしかた</button>
+        </div>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="hp">この欄は空のままにしてください</label>
+        <input type="text" id="hp" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" class="btn" id="send">無料で調べてもらう</button>
+      <p class="btn-note">（入力は30秒ほどです）</p>
+      <p class="send-err" id="sendErr" role="alert" hidden></p>
+    </form>
+
+    <div class="done" id="done" hidden tabindex="-1">
+      <img src="data:image/jpeg;base64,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" alt="">
+      <h3>送りました</h3>
+      <p>お申し込みから2営業日以内に、受け付けのご連絡をします。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <h2>運営者</h2>
+  <p>スタジオメイプル　岩見 梓司（いわみ しんじ）<br>
+  高知県吾川郡いの町<br>
+  メール：<a href="mailto:iwami@studiomaple.jp">iwami@studiomaple.jp</a><br>
+  電話：<a href="tel:09072696616">090-7269-6616</a></p>
+</footer>
+
+</div>
+
+<script>
+// 送信先：GASのウェブアプリURL（しんじさんが公開したあとに入れる）
+// https://script.google.com/ で始まるURLが入っていないあいだは、送らずに「送れませんでした」を出す
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbyuabf8br7Ql6KF6N1jaQe86A-h3Rikvxo94npASzn2iQ4K0gF8Bo-0-_j3kGmpS0EimQ/exec";
+
+const P = new URLSearchParams(location.search);
+// どこから来たかの目印：utm_content があればそれを使う（無ければ src）
+const SRC = P.get("utm_content") || P.get("src") || "";
+const IS_TEST = P.get("test") === "1";
+
+const $ = s => document.querySelector(s);
+const picked = new Set();
+document.querySelectorAll(".chip").forEach(b => {
+  b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    on ? picked.add(b.dataset.v) : picked.delete(b.dataset.v);
+  });
+});
+
+function cleanUrl(v){
+  v = v.trim().replace(/[　\s]+/g, "");
+  return v;
+}
+function validate(){
+  let ok = true;
+  $("#errUrl").textContent = ""; $("#errEmail").textContent = "";
+  const u = cleanUrl($("#url").value);
+  if(!u || !/\./.test(u)){ $("#errUrl").textContent = "ホームページのURLを入れてください。"; ok = false; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value.trim())){ $("#errEmail").textContent = "メールアドレスを入れてください。"; ok = false; }
+  if(!ok){ const first = $("#errUrl").textContent ? "#url" : "#email"; $(first).focus(); }
+  return ok;
+}
+function data(){
+  // 知りたいことは、画面の並び順で送る
+  const wants = [...document.querySelectorAll('.chip[aria-pressed="true"]')].map(b => b.dataset.v).join("、");
+  return {
+    kind: "wp",
+    url: cleanUrl($("#url").value),
+    email: $("#email").value.trim(),
+    wants,
+    src: SRC,
+    test: IS_TEST,
+    hp: $("#hp").value
+  };
+}
+
+$("#f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if(!validate()) return;
+  const d = data();
+  const btn = $("#send");
+  btn.disabled = true; btn.textContent = "送っています…";
+  $("#sendErr").hidden = true;
+  try{
+    if(!/^https:\/\/script\.google\.com\//.test(SUBMIT_URL)) throw new Error("送信先が未設定");
+    // text/plain で送ると事前確認の通信が起きない。GASが {ok:true} を返したときだけ完了とする
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 20000);
+    const res = await fetch(SUBMIT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(d), signal:ctl.signal});
+    clearTimeout(timer);
+    const r = await res.json();
+    if(!r || r.ok !== true) throw new Error((r && r.error) || "保存できませんでした");
+    $("#f").hidden = true; $("#done").hidden = false;
+    $("#done").focus({preventScroll:true});
+    $("#done").scrollIntoView({behavior:"auto", block:"center"});
+  }catch(e){
+    btn.disabled = false; btn.textContent = "無料で調べてもらう";
+    $("#sendErr").textContent = "送れませんでした。時間をおいてもう一度押すか、メール（iwami@studiomaple.jp）でお送りください。";
+    $("#sendErr").hidden = false;
+  }
+});
+</script>
+</body>
+</html>
