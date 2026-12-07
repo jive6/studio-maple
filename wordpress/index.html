@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script>
+// メール用の短いURL（?c=目印）を、計測用の長いURL（utm_…）に置き換える。読み込み直しはしない。
+// ?test=1 が一緒に付いていたら残す。c が無ければ何もしない。Googleアナリティクスより前に動かすため、head の一番上に置く。
+(function(){try{var p=new URLSearchParams(location.search),c=p.get("c");if(!c)return;
+var q=new URLSearchParams();q.set("utm_source","mail");q.set("utm_campaign","wp");q.set("utm_content",c);
+if(p.get("test")==="1")q.set("test","1");
+history.replaceState(history.state,"",location.pathname+"?"+q.toString()+location.hash);}catch(e){}})();
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-ND359P2S"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
