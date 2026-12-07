@@ -27,13 +27,15 @@
   --pine-soft:#e8f2f0;
   --focus:#f2a900;
   --err:#b00020;
+  --bar-h:56px;
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
 *,*::before,*::after{box-sizing:inherit}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 16px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
@@ -49,20 +51,60 @@ button{font:inherit;color:inherit}
 .nb{display:inline-block}
 [hidden]{display:none!important}
 
-/* サイト名の帯 */
-.site-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
-.site-bar a{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
-.site-bar a:hover{text-decoration:underline}
-.site-bar span{color:var(--sub);text-align:right;font-size:14px}
+/* 上に残る帯 */
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar-in{max-width:1080px;margin:0 auto;height:var(--bar-h);display:flex;align-items:center;gap:8px;padding:0 12px}
+.brand{font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--sub);text-decoration:none;white-space:nowrap;margin-right:auto}
+.brand:hover{color:var(--ink)}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu a{color:var(--ink);text-decoration:none;font-weight:700}
+.menu a:hover{color:var(--pine);text-decoration:underline}
+.menu-btn{display:flex;align-items:center;gap:5px;height:40px;padding:0 9px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.menu-btn .bars{width:14px;height:10px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;position:relative}
+.menu-btn .bars::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:2px solid currentColor}
+.menu-btn[aria-expanded="true"]{background:var(--pine-soft);border-color:var(--pine);color:var(--pine)}
+.bar-cta{display:flex;align-items:center;height:40px;padding:0 11px;border-radius:8px;background:var(--pine);color:#fff;font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.bar-cta:hover{opacity:.92}
+/* スマホ：メニューはボタンで開く */
+@media (max-width:819px){
+  .menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 8px 16px rgba(0,0,0,.08)}
+  .menu:not(.open){display:none}
+  .menu ul{max-width:600px;margin:0 auto;padding:4px 20px 12px}
+  .menu li{margin:0;border-bottom:1px solid var(--line)}
+  .menu li:last-child{border-bottom:0}
+  .menu a{display:flex;align-items:center;min-height:52px;font-size:17px}
+}
+@media (max-width:359px){.brand{display:none}.menu-btn{margin-left:auto}}
+/* パソコン：メニューを横に並べる */
+@media (min-width:820px){
+  :root{--bar-h:64px}
+  .bar-in{padding:0 24px;gap:10px}
+  .brand{font-size:12px;letter-spacing:.14em}
+  .menu-btn{display:none}
+  .menu ul{display:flex;gap:26px}
+  .menu li{margin:0}
+  .menu a{font-size:16px}
+  .bar-cta{margin-left:18px;height:44px;padding:0 18px;font-size:16px}
+}
 
 main{padding:28px 20px 8px}
 
-/* 冒頭 */
-.hero h1{font-size:clamp(25px,7vw,34px);line-height:1.45;margin:0 0 18px;font-weight:700}
+/* 最初の画面 */
+.hero{text-align:center}
+.eyebrow{display:inline-block;margin:0 0 10px;font-size:15px;font-weight:700;color:var(--pine);letter-spacing:.04em;border:1.5px solid var(--pine);border-radius:999px;padding:2px 14px;line-height:1.7}
+.hero h1{font-size:clamp(23px,7vw,38px);line-height:1.4;margin:0 0 8px;font-weight:700}
+.hero .sub{margin:0 0 18px;font-size:clamp(18px,4.8vw,21px);font-weight:700;color:var(--sub)}
+.diagram{margin:0 auto 20px;max-width:460px}
+.diagram svg{display:block;width:100%;height:auto}
+@media (min-width:720px){.diagram{max-width:380px;margin-bottom:18px}.hero h1{font-size:36px}.hero .sub{margin-bottom:14px}}
+
+/* 最初の画面の下：サービスの説明 */
+.intro{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.intro h2{display:block;border:0;padding:0;font-size:clamp(21px,5.6vw,25px)}
 .points{list-style:none;margin:0 0 18px;padding:0}
 .points li{position:relative;padding:4px 0 4px 34px;font-weight:700;font-size:1.05em;line-height:1.6}
 .points li::before{content:"";position:absolute;left:4px;top:.62em;width:16px;height:9px;border-left:3.5px solid var(--pine);border-bottom:3.5px solid var(--pine);transform:rotate(-45deg)}
-.hero p{margin:0 0 20px}
+.intro p{margin:0}
 
 /* ボタン */
 .btn{
@@ -70,6 +112,8 @@ main{padding:28px 20px 8px}
   min-height:64px;padding:12px 16px;border:0;border-radius:10px;background:var(--pine);color:#fff;
   font-size:19px;font-weight:700;line-height:1.45;text-decoration:none;cursor:pointer;
 }
+.btn{flex-wrap:wrap}
+.btn .nb{flex:none}
 .btn:hover{opacity:.92}
 .btn:disabled{opacity:.6;cursor:default}
 .btn-note{text-align:center;font-size:16px;color:var(--sub);margin:8px 0 0}
@@ -77,7 +121,7 @@ main{padding:28px 20px 8px}
 /* 見出し */
 section{margin-top:52px}
 h2{
-  display:inline-block;font-size:clamp(23px,6.2vw,27px);line-height:1.45;margin:0 0 18px;
+  display:inline-block;text-wrap:balance;font-size:clamp(23px,6.2vw,27px);line-height:1.45;margin:0 0 18px;
   padding-bottom:6px;border-bottom:3px solid var(--pine);
 }
 h3{font-size:21px;line-height:1.5;margin:28px 0 10px;color:var(--pine)}
@@ -163,28 +207,105 @@ footer a{color:var(--sub)}
 </style>
 </head>
 <body>
-<div class="page">
-
-<header class="site-bar">
-  <a href="https://studiomaple.jp/">スタジオメイプル</a>
-  <span>WordPressサイト移行サービス</span>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="https://studiomaple.jp/">STUDIO MAPLE</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>メニュー</button>
+    <nav class="menu" id="menu" aria-label="ページ内のメニュー">
+      <ul>
+        <li><a href="#h-what">仕組み</a></li>
+        <li><a href="#h-who">運営者</a></li>
+        <li><a href="#h-price">料金</a></li>
+        <li><a href="#h-flow">進め方</a></li>
+        <li><a href="#h-faq">よくある質問</a></li>
+      </ul>
+    </nav>
+    <a class="bar-cta" href="#form">無料で調べてもらう</a>
+  </div>
 </header>
+
+<div class="page">
 
 <main>
 
   <div class="hero">
-    <h1><span class="nb">WordPressの</span><span class="nb">ホームページを、</span><br><span class="nb">WordPressを</span><span class="nb">使わない形に</span><span class="nb">移す</span><span class="nb">サービスです</span></h1>
+    <p class="eyebrow">WordPressサイト移行サービス</p>
+    <h1><span class="nb">ホームページはそのまま。</span><br><span class="nb">WordPressだけ、</span><span class="nb">やめる。</span></h1>
+    <p class="sub">変えるのは、見えない部分だけ。</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 340 352" role="img" aria-labelledby="dg-t dg-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="dg-t">移行前と移行後のちがい</title>
+        <desc id="dg-d">移行前：サイトの見た目の下にWordPressがあり、本体の更新・追加機能の更新・中身の管理が必要で、更新と管理がずっと必要。移行後：まったく同じサイトの見た目の下はシンプルな作りになり、WordPressの更新はいらず、見た目は今のまま。</desc>
+        <defs>
+          <g id="dg-site">
+            <rect x="0.75" y="0.75" width="146.5" height="98.5" rx="8" fill="#fff" stroke="#9aa3a0" stroke-width="1.5"/>
+            <path d="M0.75 15 H147.25" stroke="#9aa3a0" stroke-width="1.5"/>
+            <circle cx="9" cy="8" r="2.4" fill="#c9cfcc"/><circle cx="17" cy="8" r="2.4" fill="#c9cfcc"/><circle cx="25" cy="8" r="2.4" fill="#c9cfcc"/>
+            <rect x="34" y="4.5" width="104" height="7" rx="3.5" fill="#eef0ef"/>
+            <rect x="9" y="21" width="34" height="5" rx="2.5" fill="#6f7a76"/>
+            <rect x="96" y="21.5" width="14" height="4" rx="2" fill="#c9cfcc"/><rect x="114" y="21.5" width="14" height="4" rx="2" fill="#c9cfcc"/><rect x="132" y="21.5" width="8" height="4" rx="2" fill="#c9cfcc"/>
+            <rect x="9" y="31" width="130" height="34" rx="4" fill="#d9e6e3"/>
+            <path d="M18 60 L36 44 L48 54 L60 46 L78 60 Z" fill="#a9c7c1"/>
+            <circle cx="120" cy="42" r="6" fill="#f3e6b8"/>
+            <rect x="9" y="71" width="92" height="5" rx="2.5" fill="#b3bab7"/>
+            <rect x="9" y="80" width="70" height="5" rx="2.5" fill="#b3bab7"/>
+            <rect x="101" y="78" width="38" height="12" rx="6" fill="#6f7a76"/>
+          </g>
+        </defs>
+        <g font-family="'Noto Sans JP','Hiragino Sans',sans-serif" text-anchor="middle">
+          <!-- 見出し -->
+          <text x="78" y="14" font-size="14" font-weight="700" fill="#4a5866">移行前</text>
+          <text x="262" y="14" font-size="14" font-weight="700" fill="#1f5c57">移行後</text>
+
+          <!-- サイトの見た目（左右おなじ） -->
+          <use href="#dg-site" x="4" y="24"/>
+          <use href="#dg-site" x="188" y="24"/>
+          <path d="M159 74 H178 M171 67 L178 74 L171 81" fill="none" stroke="#1f5c57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- つなぎの線 -->
+          <path d="M78 124 V136" stroke="#9aa3a0" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <path d="M262 124 V136" stroke="#9aa3a0" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+          <!-- 移行前：WordPress と、必要な作業 -->
+          <rect x="4" y="136" width="148" height="36" rx="8" fill="#e4e9ee" stroke="#5c6f80" stroke-width="1.5"/>
+          <text x="78" y="159.5" font-size="15" font-weight="700" fill="#34495c">WordPress</text>
+          <g font-size="13.5" fill="#34495c">
+            <rect x="14" y="182" width="128" height="26" rx="13" fill="#f2f4f6" stroke="#b6c1cb"/>
+            <text x="78" y="199.5">本体の更新</text>
+            <rect x="14" y="214" width="128" height="26" rx="13" fill="#f2f4f6" stroke="#b6c1cb"/>
+            <text x="78" y="231.5">追加機能の更新</text>
+            <rect x="14" y="246" width="128" height="26" rx="13" fill="#f2f4f6" stroke="#b6c1cb"/>
+            <text x="78" y="263.5">中身の管理</text>
+          </g>
+          <text x="78" y="310" font-size="15.5" font-weight="700" fill="#4a5f72">更新と管理が、</text>
+          <text x="78" y="332" font-size="15.5" font-weight="700" fill="#4a5f72">ずっと必要</text>
+
+          <!-- 移行後：シンプルな作り -->
+          <rect x="188" y="136" width="148" height="36" rx="8" fill="#e8f2f0" stroke="#1f5c57" stroke-width="1.5"/>
+          <text x="262" y="159.5" font-size="15" font-weight="700" fill="#1f5c57">シンプルな作り</text>
+          <circle cx="262" cy="207" r="17" fill="#1f5c57"/>
+          <path d="M254 207 L259.5 212.5 L270.5 201" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="262" y="245" font-size="14.5" font-weight="700" fill="#1f5c57">WordPressの</text>
+          <text x="262" y="266" font-size="14.5" font-weight="700" fill="#1f5c57">更新はいりません</text>
+          <text x="262" y="321" font-size="15.5" font-weight="700" fill="#1f5c57">見た目は今のまま</text>
+        </g>
+      </svg>
+    </figure>
+    <a class="btn" href="#form"><span class="nb">移行できるか、</span><span class="nb">無料で調べてもらう</span></a>
+  </div>
+
+  <div class="intro">
+    <h2><span class="nb">WordPressの</span><span class="nb">ホームページを、</span><span class="nb">WordPressを</span><span class="nb">使わない形に</span><span class="nb">移す</span><span class="nb">サービスです</span></h2>
     <ul class="points">
       <li>見た目と内容は、今のままです</li>
       <li>WordPressの更新作業が、いらなくなります</li>
       <li>保守料やサーバーの管理の手間を、減らせることがあります</li>
     </ul>
     <p>高知県いの町のスタジオメイプルです。サイトを止めない段取りで移し、ページのアドレスも変えません。</p>
-    <a class="btn" href="#form">移行できるか・費用の目安を、無料でお調べします</a>
   </div>
 
   <section aria-labelledby="h-for">
-    <h2 id="h-for">こんな方へ</h2>
+    <h2 id="h-for"><span class="nb">ほとんど更新しないサイトに、</span><span class="nb">更新の手間を</span><span class="nb">かけていませんか</span></h2>
     <ul class="cases">
       <li><b>制作会社に保守料を払い続けているが、サイトの中身はほとんど変えていない</b><span>移すと、毎月の保守料を見直すきっかけになります</span></li>
       <li><b>自分で更新しているが、WordPressの「更新してください」という通知や作業が負担になっている</b><span>移すと、WordPressの更新作業そのものがなくなります</span></li>
@@ -194,7 +315,7 @@ footer a{color:var(--sub)}
   </section>
 
   <section aria-labelledby="h-what">
-    <h2 id="h-what">何をするか</h2>
+    <h2 id="h-what"><span class="nb">ホームページは変えず、</span><span class="nb">裏側の仕組みを</span><span class="nb">変えます</span></h2>
     <p>WordPressのページを、そのまま見られる形に書き出して、公開し直します。置き場所は、サイトに合わせて2つから選びます。</p>
     <ul class="choices">
       <li><b>今のサーバーのまま</b>置き場所は変えず、WordPressだけをやめます。会社のメールが同じサーバーにある場合は、こちらをおすすめします。</li>
@@ -345,6 +466,14 @@ footer a{color:var(--sub)}
 // 送信先：GASのウェブアプリURL（しんじさんが公開したあとに入れる）
 // https://script.google.com/ で始まるURLが入っていないあいだは、送らずに「送れませんでした」を出す
 const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbyuabf8br7Ql6KF6N1jaQe86A-h3Rikvxo94npASzn2iQ4K0gF8Bo-0-_j3kGmpS0EimQ/exec";
+
+// スマホのメニュー（ボタンで開け閉め）
+const menu = document.getElementById("menu"), menuBtn = document.getElementById("menuBtn");
+function setMenu(open){ menu.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); }
+menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if(e.key === "Escape" && menu.classList.contains("open")){ setMenu(false); menuBtn.focus(); } });
+document.addEventListener("click", e => { if(menu.classList.contains("open") && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
 
 const P = new URLSearchParams(location.search);
 // どこから来たかの目印：utm_content があればそれを使う（無ければ src）
